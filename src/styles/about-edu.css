@@ -1,0 +1,284 @@
+/* Section 2: About Me */
+.about-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-light);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 36%) 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  width: 100%;
+}
+
+/* Tilted ID Badge Card */
+.id-card {
+  background-color: var(--color-pink);
+  border: var(--border-ink);
+  border-radius: 26px;
+  box-shadow: var(--shadow-lg);
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  transform: rotate(-3deg);
+  transition: transform 0.2s ease;
+}
+
+.id-card:hover {
+  transform: rotate(-1deg);
+}
+
+.id-card-slot {
+  width: 82px;
+  height: 13px;
+  background-color: var(--color-light);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  margin: 0 auto 1.35rem;
+}
+
+.id-card-photo-box {
+  background-color: var(--color-white);
+  border: var(--border-ink);
+  border-radius: 16px;
+  padding: clamp(2.5rem, 4.5vw, 3.75rem) 1.5rem clamp(1.5rem, 2.5vw, 2rem);
+  text-align: center;
+  margin-bottom: 1.45rem;
+}
+
+.id-avatar-circle {
+  width: clamp(84px, 8vw, 114px);
+  height: clamp(84px, 8vw, 114px);
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background-color: var(--color-purple);
+  border: var(--border-ink);
+  display: grid;
+  place-items: center;
+}
+
+.id-avatar-circle svg {
+  width: 60%;
+  height: 60%;
+}
+
+.id-photo-caption {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.05vw, 1.05rem);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.id-card-name {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.9vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.id-card-role {
+  margin: 0.2rem 0 0;
+  font-size: clamp(0.92rem, 1.2vw, 1.18rem);
+  font-weight: 500;
+}
+
+.id-card-divider {
+  border: 0;
+  border-top: 2px solid var(--color-ink);
+  margin: 1.1rem 0 0.85rem;
+}
+
+.id-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(0.82rem, 1.05vw, 1.02rem);
+  font-weight: 500;
+}
+
+/* About Bio + Stat Cards */
+.about-heading {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.25rem, 4.8vw, 4.35rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.about-bio {
+  margin: 0 0 2.25rem;
+  max-width: 56ch;
+  font-size: clamp(1.05rem, 1.55vw, 1.42rem);
+  line-height: 1.6;
+  color: #262938;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  width: 100%;
+  max-width: 100%;
+}
+
+.stat-card {
+  border: var(--border-ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  padding: clamp(1.15rem, 2.2vw, 1.9rem);
+}
+
+.stat-card--yellow {
+  background-color: var(--color-yellow);
+}
+
+.stat-card--mint {
+  background-color: var(--color-mint);
+}
+
+.stat-card--orange {
+  background-color: var(--color-orange);
+}
+
+.stat-value {
+  display: block;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 0.35rem;
+}
+
+.stat-label {
+  display: block;
+  font-size: clamp(0.85rem, 1.15vw, 1.1rem);
+  font-weight: 600;
+}
+
+/* Section 3: Where I Studied */
+.education-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-green);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.education-heading {
+  margin: 0 0 clamp(2.5rem, 4.5vw, 4rem);
+  text-align: center;
+  color: var(--color-white);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.1rem, 2vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edu-pill {
+  display: grid;
+  grid-template-columns: clamp(115px, 14vw, 190px) 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(1.2rem, 2.2vw, 2rem) clamp(1.75rem, 3.5vw, 3.5rem);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  color: var(--color-ink);
+}
+
+.edu-pill--btech {
+  width: 100%;
+  background-color: var(--color-yellow);
+}
+
+.edu-pill--twelfth {
+  width: min(100%, 88%);
+  background-color: var(--color-mint);
+}
+
+.edu-pill--tenth {
+  width: min(100%, 76%);
+  background-color: var(--color-light);
+}
+
+.edu-years {
+  font-weight: 800;
+  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  white-space: nowrap;
+}
+
+.edu-details {
+  min-width: 0;
+}
+
+.edu-degree {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.edu-school {
+  margin: 0.2rem 0 0;
+  font-size: clamp(0.88rem, 1.15vw, 1.12rem);
+  font-weight: 500;
+  color: #1f2430;
+}
+
+.edu-score {
+  font-size: clamp(0.92rem, 1.25vw, 1.2rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .id-card {
+    width: min(100%, 340px);
+    text-align: left;
+  }
+
+  .about-bio {
+    margin-inline: auto;
+  }
+
+  .about-stats {
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .edu-pill {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    border-radius: 18px;
+    padding: 1.05rem 1.25rem;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stat-card {
+    padding: 0.8rem 0.65rem;
+  }
+}

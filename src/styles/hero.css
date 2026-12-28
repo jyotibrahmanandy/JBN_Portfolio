@@ -1,0 +1,386 @@
+/* Section 1: Navbar, Hero & Marquee Strip (full first viewport) */
+.hero-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-purple);
+}
+
+.site-header {
+  background-color: var(--color-purple);
+  color: var(--color-white);
+  position: relative;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: clamp(1.25rem, 2vw, 1.85rem);
+}
+
+.brand-wordmark {
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.8vw, 2.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-size: clamp(0.95rem, 1.15vw, 1.18rem);
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-yellow);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-pill-yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-sm);
+  padding: 0.7rem 1.65rem;
+  font-size: clamp(0.92rem, 1.1vw, 1.12rem);
+}
+
+.btn-pill-yellow:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-pill-yellow:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+.btn-pill-outline {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  padding: 0.85rem 1.95rem;
+  font-size: clamp(1rem, 1.25vw, 1.22rem);
+}
+
+.btn-pill-outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-toggle {
+  display: none;
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Hero Area */
+.hero {
+  background-color: var(--color-purple);
+  color: var(--color-white);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-stage {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5.5vw, 4.25rem);
+}
+
+.hero-title {
+  margin: 0 auto 1.5rem;
+  font-size: clamp(3.8rem, 11vw, 10rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  max-width: 11ch;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-subtitle {
+  margin: 0 auto 2.35rem;
+  max-width: 52ch;
+  font-size: clamp(1.08rem, 1.75vw, 1.5rem);
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 400;
+  line-height: 1.55;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-ctas .btn-pill-yellow {
+  padding: 0.9rem 2.1rem;
+  font-size: clamp(1rem, 1.25vw, 1.22rem);
+}
+
+/* Floating Sticker Pills — static wrapper on desktop so pills anchor to .hero-stage */
+.hero-stickers {
+  position: static;
+}
+
+.sticker-pill {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.85rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-md);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.45vw, 1.32rem);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.sticker-geospatial {
+  background-color: var(--color-mint);
+  top: 0.5rem;
+  left: 1%;
+  transform: rotate(-8deg);
+}
+
+.sticker-ml {
+  background-color: var(--color-pink);
+  top: 0.75rem;
+  right: 1%;
+  transform: rotate(7deg);
+}
+
+.sticker-analytics {
+  background-color: var(--color-yellow);
+  bottom: 0.5rem;
+  left: 3%;
+  transform: rotate(7deg);
+}
+
+.sticker-iot {
+  background-color: var(--color-orange);
+  bottom: 0.75rem;
+  right: 3%;
+  transform: rotate(-8deg);
+}
+
+/* Starburst Decorations */
+.hero-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star-pink {
+  width: clamp(46px, 5vw, 84px);
+  height: clamp(46px, 5vw, 84px);
+  left: 11%;
+  top: 42%;
+  color: var(--color-pink);
+}
+
+.star-yellow {
+  width: clamp(64px, 7.5vw, 120px);
+  height: clamp(64px, 7.5vw, 120px);
+  right: 7%;
+  top: 44%;
+  color: var(--color-yellow);
+}
+
+.star-mint {
+  width: clamp(34px, 3.5vw, 56px);
+  height: clamp(34px, 3.5vw, 56px);
+  right: 24%;
+  bottom: 0.25rem;
+  color: var(--color-mint);
+}
+
+/* Marquee Ticker */
+.marquee-bar {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  border-top: var(--border-ink);
+  border-bottom: var(--border-ink);
+  overflow: hidden;
+  padding-block: 1.05rem;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-bar:hover .marquee-track,
+.marquee-bar:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 1.25rem;
+    right: 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    background-color: var(--color-ink);
+    border: var(--border-ink);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 0.75rem;
+    z-index: 50;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+  }
+
+  .nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-cta-desktop {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-stage {
+    padding-block: 0.5rem;
+  }
+
+  .hero-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sticker-pill {
+    position: static;
+    transform: none;
+    font-size: 0.85rem;
+    padding: 0.42rem 0.95rem;
+  }
+
+  .star-pink {
+    width: 36px;
+    height: 36px;
+    left: 0;
+    top: 32%;
+  }
+
+  .star-yellow {
+    width: 48px;
+    height: 48px;
+    right: 0;
+    top: 36%;
+  }
+
+  .star-mint {
+    display: none;
+  }
+}

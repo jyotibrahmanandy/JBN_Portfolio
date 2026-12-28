@@ -1,0 +1,29 @@
+:root {
+  /* Core Palette from Reference Design */
+  --color-purple: #5432ea;
+  --color-yellow: #fcd33e;
+  --color-pink: #ff75b5;
+  --color-mint: #9df0c4;
+  --color-orange: #ff6b3d;
+  --color-green: #0e7850;
+  --color-light: #f5f5f8;
+  --color-white: #ffffff;
+  --color-ink: #0f111a;
+
+  /* Typography */
+  --font-sans: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Neobrutalist Borders & Hard Shadows */
+  --border-width: 2px;
+  --border-ink: 2px solid var(--color-ink);
+  --shadow-sm: 3px 3px 0 var(--color-ink);
+  --shadow-md: 4px 4px 0 var(--color-ink);
+  --shadow-lg: 6px 6px 0 var(--color-ink);
+
+  /* Layout */
+  --container-max: 1680px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+}

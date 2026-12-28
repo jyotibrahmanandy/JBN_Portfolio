@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build & Vercel outputs
+dist/
+.vercel/
+
+# OS & editor artifacts
+.DS_Store
+*.log
