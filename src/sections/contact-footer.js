@@ -1,4 +1,6 @@
 const CONTACT_EMAIL = 'jyotibrahmanandy@gmail.com';
+const GITHUB_PROFILE_URL = 'https://github.com/jyotibrahmanandy';
+const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/jyotibrahmanandy';
 
 export function renderContactAndFooter() {
   return `
@@ -91,19 +93,14 @@ export function renderContactAndFooter() {
         <p class="footer-wordmark">Jyotibrahma</p>
         <ul class="footer-links">
           <li>
-            <button type="button" class="footer-link-btn" data-footer-placeholder="GitHub">
-              GitHub
-            </button>
+            <a href="${GITHUB_PROFILE_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
           </li>
           <li>
-            <button type="button" class="footer-link-btn" data-footer-placeholder="LinkedIn">
-              LinkedIn
-            </button>
+            <a href="${LINKEDIN_PROFILE_URL}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </li>
           <li><a href="mailto:${CONTACT_EMAIL}">Email</a></li>
           <li><a href="#top">Back to top</a></li>
         </ul>
-        <p class="footer-placeholder-note" id="footer-placeholder-note" aria-live="polite"></p>
         <p class="footer-copy">&copy; 2026 Jyotibrahma Nandy</p>
       </div>
     </footer>
@@ -115,7 +112,6 @@ export function initContactAndFooterInteractions(root) {
   const copyFeedback = root.querySelector('#copy-feedback');
   const form = root.querySelector('#postcard-form');
   const formStatus = root.querySelector('#postcard-form-status');
-  const footerNote = root.querySelector('#footer-placeholder-note');
 
   if (copyBtn && copyFeedback) {
     copyBtn.addEventListener('click', async () => {
@@ -141,15 +137,6 @@ export function initContactAndFooterInteractions(root) {
       const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
       formStatus.textContent = 'Opening your email app...';
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    });
-  }
-
-  if (footerNote) {
-    root.querySelectorAll('[data-footer-placeholder]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const label = btn.getAttribute('data-footer-placeholder');
-        footerNote.textContent = `Placeholder link — add your ${label} profile URL.`;
-      });
     });
   }
 }

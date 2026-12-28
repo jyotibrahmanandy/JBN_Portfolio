@@ -16,6 +16,10 @@
 }
 
 /* Tilted ID Badge Card */
+.id-card-stage {
+  perspective: 900px;
+}
+
 .id-card {
   background-color: var(--color-pink);
   border: var(--border-ink);
@@ -23,11 +27,8 @@
   box-shadow: var(--shadow-lg);
   padding: clamp(1.4rem, 2.5vw, 2rem);
   transform: rotate(-3deg);
-  transition: transform 0.2s ease;
-}
-
-.id-card:hover {
-  transform: rotate(-1deg);
+  transform-origin: 50% 18px;
+  will-change: transform;
 }
 
 .id-card-slot {
@@ -43,32 +44,16 @@
   background-color: var(--color-white);
   border: var(--border-ink);
   border-radius: 16px;
-  padding: clamp(2.5rem, 4.5vw, 3.75rem) 1.5rem clamp(1.5rem, 2.5vw, 2rem);
-  text-align: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
   margin-bottom: 1.45rem;
 }
 
-.id-avatar-circle {
-  width: clamp(84px, 8vw, 114px);
-  height: clamp(84px, 8vw, 114px);
-  margin: 0 auto 0.9rem;
-  border-radius: 50%;
-  background-color: var(--color-purple);
-  border: var(--border-ink);
-  display: grid;
-  place-items: center;
-}
-
-.id-avatar-circle svg {
-  width: 60%;
-  height: 60%;
-}
-
-.id-photo-caption {
-  margin: 0;
-  font-size: clamp(0.85rem, 1.05vw, 1.05rem);
-  font-weight: 500;
-  color: var(--color-ink);
+.id-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .id-card-name {
@@ -129,6 +114,25 @@
   border-radius: 16px;
   box-shadow: var(--shadow-md);
   padding: clamp(1.15rem, 2.2vw, 1.9rem);
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 6px 8px 0 var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card {
+    transition: none;
+  }
+
+  .stat-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .stat-card--yellow {

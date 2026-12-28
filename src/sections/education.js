@@ -9,14 +9,14 @@ const EDUCATION_ITEMS = [
   {
     modifier: 'twelfth',
     years: '2022-24',
-    degree: '12th, Science',
+    degree: 'Higher Secondary Education, Science',
     school: 'Odisha Adarsha Vidyalaya, Malkangiri',
     score: 'CBSE'
   },
   {
     modifier: 'tenth',
     years: '2022',
-    degree: '10th',
+    degree: 'Matriculation',
     school: 'Odisha Adarsha Vidyalaya, Malkangiri',
     score: 'CBSE'
   }

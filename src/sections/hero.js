@@ -39,7 +39,7 @@ function renderMarqueeGroup(hidden = false) {
 export function renderHeroSection() {
   return `
     <div class="hero-page">
-      <header class="site-header">
+      <header class="site-header" id="site-header">
         <div class="container">
           <nav class="navbar" aria-label="Primary navigation">
             <a class="brand-wordmark" href="#top">Jyotibrahma</a>
@@ -69,21 +69,60 @@ export function renderHeroSection() {
         </div>
       </header>
 
-      <section class="hero" aria-labelledby="hero-heading">
+      <section class="hero" id="hero" aria-labelledby="hero-heading">
         <div class="container">
           <div class="hero-stage">
             <div class="hero-stickers" aria-label="Focus areas">
-              <span class="sticker-pill sticker-geospatial">Geospatial AI</span>
-              <span class="sticker-pill sticker-ml">Machine learning</span>
-              <span class="sticker-pill sticker-analytics">Data analytics</span>
-              <span class="sticker-pill sticker-iot">IoT systems</span>
+              <div class="sticker-anchor sticker-anchor--geospatial">
+                <button
+                  type="button"
+                  class="sticker-pill sticker-geospatial"
+                  data-parallax-depth="10"
+                  aria-label="Geospatial AI sticker — drag or press to bounce"
+                >
+                  Geospatial AI
+                </button>
+              </div>
+              <div class="sticker-anchor sticker-anchor--ml">
+                <button
+                  type="button"
+                  class="sticker-pill sticker-ml"
+                  data-parallax-depth="12"
+                  aria-label="Machine learning sticker — drag or press to bounce"
+                >
+                  Machine learning
+                </button>
+              </div>
+              <div class="sticker-anchor sticker-anchor--analytics">
+                <button
+                  type="button"
+                  class="sticker-pill sticker-analytics"
+                  data-parallax-depth="9"
+                  aria-label="Data analytics sticker — drag or press to bounce"
+                >
+                  Data analytics
+                </button>
+              </div>
+              <div class="sticker-anchor sticker-anchor--iot">
+                <button
+                  type="button"
+                  class="sticker-pill sticker-iot"
+                  data-parallax-depth="11"
+                  aria-label="IoT systems sticker — drag or press to bounce"
+                >
+                  IoT systems
+                </button>
+              </div>
             </div>
 
             ${createStarburstSvg('star-pink', 12)}
             ${createStarburstSvg('star-yellow', 12)}
             ${createStarburstSvg('star-mint', 10)}
 
-            <h1 id="hero-heading" class="hero-title">Data in.<br />Ideas out.</h1>
+            <h1 id="hero-heading" class="hero-title">
+              <span class="hero-line-mask"><span class="hero-line">Data in.</span></span>
+              <span class="hero-line-mask"><span class="hero-line">Ideas out.</span></span>
+            </h1>
             <p class="hero-subtitle">
               I'm Jyotibrahma Nandy, a BTech CSE student turning datasets, satellite imagery and
               sensor streams into intelligent systems.

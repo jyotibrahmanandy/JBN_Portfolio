@@ -5,7 +5,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -15,6 +15,10 @@ body {
   background-color: var(--color-light);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 img,
@@ -32,7 +36,8 @@ textarea {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--color-yellow);
   outline-offset: 3px;
 }
@@ -46,7 +51,7 @@ textarea:focus-visible {
   border: var(--border-ink);
   padding: 0.6rem 1rem;
   font-weight: 700;
-  z-index: 1000;
+  z-index: 1300;
 }
 
 .skip-link:focus {
@@ -59,4 +64,45 @@ textarea:focus-visible {
   max-width: var(--container-max);
   padding-inline: clamp(1.5rem, 5.5vw, 5.5rem);
   margin-inline: auto;
+}
+
+/* Unified Tactile Button Rules */
+.btn,
+.folder-cta,
+.btn-pill-purple {
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring),
+    background-color var(--dur-hover) ease;
+}
+
+.btn:hover,
+.folder-cta:hover,
+.btn-pill-purple:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.btn:active,
+.folder-cta:active,
+.btn-pill-purple:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .folder-cta,
+  .btn-pill-purple {
+    transition: none;
+  }
+
+  .btn:hover,
+  .folder-cta:hover,
+  .btn-pill-purple:hover,
+  .btn:active,
+  .folder-cta:active,
+  .btn-pill-purple:active {
+    transform: none;
+  }
 }

@@ -4,12 +4,43 @@
   display: flex;
   flex-direction: column;
   background-color: var(--color-purple);
+  position: relative;
 }
 
 .site-header {
   background-color: var(--color-purple);
   color: var(--color-white);
   position: relative;
+  z-index: 900;
+  transition:
+    transform 260ms var(--ease-spring),
+    opacity 200ms ease;
+}
+
+/* Floating Pill Nav after Hero */
+.site-header.is-floating {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  width: min(1120px, calc(100% - 2rem));
+  transform: translate3d(-50%, 0, 0);
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-purple);
+}
+
+.site-header.is-floating .container {
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+
+.site-header.is-floating .navbar {
+  padding-block: 0.65rem;
+}
+
+.site-header.is-floating.is-nav-hidden {
+  transform: translate3d(-50%, calc(-100% - 28px), 0);
+  pointer-events: none;
 }
 
 .navbar {
@@ -32,7 +63,7 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.2rem, 2.8vw, 2.75rem);
+  gap: clamp(1.1rem, 2.5vw, 2.5rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -42,12 +73,21 @@
   color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
   font-size: clamp(0.95rem, 1.15vw, 1.18rem);
-  font-weight: 500;
-  transition: color 0.15s ease;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  transition:
+    color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease;
 }
 
 .nav-links a:hover {
   color: var(--color-yellow);
+}
+
+.nav-links a.is-active {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
 }
 
 .nav-actions {
@@ -65,7 +105,6 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
 
 .btn-pill-yellow {
@@ -77,16 +116,6 @@
   font-size: clamp(0.92rem, 1.1vw, 1.12rem);
 }
 
-.btn-pill-yellow:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--shadow-md);
-}
-
-.btn-pill-yellow:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-ink);
-}
-
 .btn-pill-outline {
   background-color: transparent;
   color: var(--color-white);
@@ -96,7 +125,7 @@
 }
 
 .btn-pill-outline:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .nav-toggle {
@@ -106,7 +135,7 @@
   border: var(--border-ink);
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-sm);
-  padding: 0.45rem 0.65rem;
+  padding: 0.45rem 0.75rem;
   cursor: pointer;
   font-weight: 700;
 }
@@ -135,11 +164,22 @@
   margin: 0 auto 1.5rem;
   font-size: clamp(3.8rem, 11vw, 10rem);
   font-weight: 900;
-  line-height: 0.95;
+  line-height: 0.96;
   letter-spacing: -0.03em;
   max-width: 11ch;
   position: relative;
   z-index: 2;
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-line {
+  display: block;
+  will-change: transform, opacity;
 }
 
 .hero-subtitle {
@@ -168,14 +208,37 @@
   font-size: clamp(1rem, 1.25vw, 1.22rem);
 }
 
-/* Floating Sticker Pills — static wrapper on desktop so pills anchor to .hero-stage */
+/* Floating Sticker Pills */
 .hero-stickers {
   position: static;
 }
 
-.sticker-pill {
+.sticker-anchor {
   position: absolute;
   z-index: 3;
+}
+
+.sticker-anchor--geospatial {
+  top: 0.5rem;
+  left: 1%;
+}
+
+.sticker-anchor--ml {
+  top: 0.75rem;
+  right: 1%;
+}
+
+.sticker-anchor--analytics {
+  bottom: 0.5rem;
+  left: 3%;
+}
+
+.sticker-anchor--iot {
+  bottom: 0.75rem;
+  right: 3%;
+}
+
+.sticker-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -188,33 +251,39 @@
   font-size: clamp(0.95rem, 1.45vw, 1.32rem);
   white-space: nowrap;
   user-select: none;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+  transition: box-shadow var(--dur-hover) var(--ease-spring);
+}
+
+.sticker-pill:hover {
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.sticker-pill.is-dragging {
+  cursor: grabbing;
+  box-shadow: 8px 8px 0 var(--color-ink);
+  z-index: 10;
 }
 
 .sticker-geospatial {
   background-color: var(--color-mint);
-  top: 0.5rem;
-  left: 1%;
   transform: rotate(-8deg);
 }
 
 .sticker-ml {
   background-color: var(--color-pink);
-  top: 0.75rem;
-  right: 1%;
   transform: rotate(7deg);
 }
 
 .sticker-analytics {
   background-color: var(--color-yellow);
-  bottom: 0.5rem;
-  left: 3%;
   transform: rotate(7deg);
 }
 
 .sticker-iot {
   background-color: var(--color-orange);
-  bottom: 0.75rem;
-  right: 3%;
   transform: rotate(-8deg);
 }
 
@@ -223,6 +292,7 @@
   position: absolute;
   pointer-events: none;
   z-index: 1;
+  will-change: transform;
 }
 
 .star-pink {
@@ -266,7 +336,8 @@
 }
 
 .marquee-bar:hover .marquee-track,
-.marquee-bar:focus-within .marquee-track {
+.marquee-bar:focus-within .marquee-track,
+.marquee-bar.is-paused .marquee-track {
   animation-play-state: paused;
 }
 
@@ -289,15 +360,22 @@
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+
   .marquee-track {
     animation: none;
+  }
+
+  .sticker-pill {
+    cursor: default;
   }
 }
 
@@ -306,9 +384,9 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 1.25rem;
-    right: 1.25rem;
+    top: calc(100% + 8px);
+    left: 1rem;
+    right: 1rem;
     flex-direction: column;
     align-items: stretch;
     gap: 0.25rem;
@@ -359,11 +437,14 @@
     margin-bottom: 1.5rem;
   }
 
-  .sticker-pill {
+  .sticker-anchor {
     position: static;
+  }
+
+  .sticker-pill {
     transform: none;
     font-size: 0.85rem;
-    padding: 0.42rem 0.95rem;
+    padding: 0.45rem 1rem;
   }
 
   .star-pink {
