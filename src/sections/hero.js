@@ -48,12 +48,39 @@ export function renderHeroSection() {
               <li><a href="#about">About</a></li>
               <li><a href="#education">Education</a></li>
               <li><a href="#projects">Projects</a></li>
+              <li><a href="#experience">Experience</a></li>
               <li><a href="#github">GitHub</a></li>
               <li><a href="#skills">Skills</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
 
             <div class="nav-actions">
+              <button
+                type="button"
+                class="btn theme-toggle"
+                id="theme-toggle-btn"
+                aria-pressed="false"
+                aria-label="Switch to dark theme"
+              >
+                <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+                  <path
+                    d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
               <a class="btn btn-pill-yellow nav-cta-desktop" href="#contact">Let's talk</a>
               <button
                 type="button"

@@ -4,6 +4,7 @@ import './styles/motion.css';
 import './styles/hero.css';
 import './styles/about-edu.css';
 import './styles/projects.css';
+import './styles/experience.css';
 import './styles/github.css';
 import './styles/toolkit.css';
 import './styles/contact-footer.css';
@@ -12,6 +13,7 @@ import { renderHeroSection, initHeroInteractions } from './sections/hero.js';
 import { renderAboutSection } from './sections/about.js';
 import { renderEducationSection } from './sections/education.js';
 import { renderProjectsSection, initProjectsInteractions } from './sections/projects.js';
+import { renderExperienceSection } from './sections/experience.js';
 import { renderGitHubSection, initGitHubSection } from './sections/github.js';
 import { renderToolkitSection, initToolkitInteractions } from './sections/toolkit.js';
 import {
@@ -23,7 +25,11 @@ import { initCustomCursor } from './motion/cursor.js';
 import { initScrollSystem } from './motion/scroll.js';
 import { initHeroMotion } from './motion/heroMotion.js';
 import { initAboutMotion } from './motion/aboutMotion.js';
+import { initEducationMotion } from './motion/educationMotion.js';
+import { initProjectsMotion } from './motion/projectsMotion.js';
+import { initExperienceMotion } from './motion/experienceMotion.js';
 import { initGitHubMotion } from './motion/githubMotion.js';
+import { initThemeToggle } from './utils/theme.js';
 
 const app = document.querySelector('#app');
 
@@ -34,12 +40,14 @@ if (app) {
       ${renderAboutSection()}
       ${renderEducationSection()}
       ${renderProjectsSection()}
+      ${renderExperienceSection()}
       ${renderGitHubSection()}
       ${renderToolkitSection()}
       ${renderContactAndFooter()}
     </main>
   `;
 
+  initThemeToggle(app);
   initHeroInteractions(app);
   initProjectsInteractions(app);
   initGitHubSection(app);
@@ -50,5 +58,8 @@ if (app) {
   initScrollSystem();
   initHeroMotion();
   initAboutMotion();
+  initEducationMotion();
+  initProjectsMotion();
+  initExperienceMotion();
   initGitHubMotion();
 }

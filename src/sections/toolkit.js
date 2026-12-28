@@ -11,9 +11,9 @@ const SKILLS = [
   {
     name: 'SQL',
     icon: `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <ellipse cx="18" cy="9" rx="9.5" ry="3.8" stroke="#0F111A" stroke-width="2.2" fill="#E6E8F0"/>
-      <path d="M8.5 9v18c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8V9" stroke="#0F111A" stroke-width="2.2"/>
-      <path d="M8.5 15c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8M8.5 21c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8" stroke="#0F111A" stroke-width="2.2"/>
+      <ellipse cx="18" cy="9" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="2.2" fill="rgba(168,240,209,0.25)"/>
+      <path d="M8.5 9v18c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8V9" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M8.5 15c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8M8.5 21c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8" stroke="currentColor" stroke-width="2.2"/>
     </svg>`
   },
   {
@@ -23,7 +23,7 @@ const SKILLS = [
       <path d="M18 23v7M14.5 26.5h7" stroke="#5C6B9C" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M9 14.5v7M5.5 18h7" stroke="#E97627" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M27 14.5v7M23.5 18h7" stroke="#1F77B4" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M18 14v8M14 18h8" stroke="#0F111A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M18 14v8M14 18h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
     </svg>`
   },
   {
@@ -31,7 +31,7 @@ const SKILLS = [
     icon: `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
       <circle cx="21" cy="18" r="8" fill="#F89939"/>
       <circle cx="12" cy="19" r="5" fill="#3499CD"/>
-      <path d="M7 25c5 2 14 2 22-1" stroke="#0F111A" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M7 25c5 2 14 2 22-1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
     </svg>`
   },
   {

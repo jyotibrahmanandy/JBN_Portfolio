@@ -3,7 +3,7 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  background-color: var(--color-mint);
+  background-color: var(--bg-github);
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
 }
 
@@ -14,6 +14,7 @@
 
 .github-heading {
   margin: 0 0 0.85rem;
+  color: var(--text-main);
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -21,10 +22,10 @@
 
 .github-badge {
   display: inline-block;
-  background-color: var(--color-white);
-  color: var(--color-ink);
+  background-color: var(--bg-card);
+  color: var(--text-main);
   text-decoration: none;
-  border: 1.5px dashed var(--color-ink);
+  border: 1.5px dashed var(--text-main);
   border-radius: var(--radius-pill);
   padding: 0.45rem 1.5rem;
   font-size: clamp(0.84rem, 1.1vw, 1.05rem);
@@ -56,12 +57,12 @@
 }
 
 .gh-card {
-  border: var(--border-ink);
+  border: var(--border-card);
   border-radius: 20px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-card-md);
   padding: clamp(1.35rem, 2.4vw, 2.2rem);
-  background-color: var(--color-white);
-  color: var(--color-ink);
+  background-color: var(--bg-card);
+  color: var(--text-main);
 }
 
 .gh-calendar-card {
@@ -70,6 +71,8 @@
 
 .gh-card--yellow {
   background-color: var(--color-yellow);
+  color: var(--color-ink);
+  border: var(--border-ink);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -80,15 +83,19 @@
 .gh-card--purple {
   background-color: var(--color-purple);
   color: var(--color-white);
+  border: var(--border-ink);
 }
 
 .gh-card--orange {
   background-color: var(--color-orange);
+  color: var(--color-ink);
+  border: var(--border-ink);
 }
 
 .gh-card--dark {
   background-color: var(--color-ink);
   color: var(--color-white);
+  border: var(--border-card);
 }
 
 .gh-card-title {
@@ -110,7 +117,7 @@
   align-items: center;
   padding-block: 0.62rem;
   font-size: clamp(0.86rem, 1.1vw, 1.08rem);
-  border-bottom: 1px solid rgba(23, 18, 43, 0.14);
+  border-bottom: 1px solid rgba(130, 128, 160, 0.25);
 }
 
 .gh-stat-list li:last-child {
@@ -225,6 +232,10 @@
   background-color: #e6e8f0;
   cursor: pointer;
   transition: transform 120ms ease;
+}
+
+html[data-theme='dark'] .cal-cell[data-level='0'] {
+  background-color: #2b244d;
 }
 
 .cal-cell:hover,

@@ -3,18 +3,19 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-purple);
+  background-color: var(--bg-hero);
   position: relative;
 }
 
 .site-header {
-  background-color: var(--color-purple);
+  background-color: var(--bg-hero);
   color: var(--color-white);
   position: relative;
   z-index: 900;
   transition:
     transform 260ms var(--ease-spring),
-    opacity 200ms ease;
+    opacity 200ms ease,
+    background-color 200ms ease;
 }
 
 /* Floating Pill Nav after Hero */
@@ -25,9 +26,9 @@
   width: min(1120px, calc(100% - 2rem));
   transform: translate3d(-50%, 0, 0);
   border-radius: var(--radius-pill);
-  border: var(--border-ink);
-  box-shadow: var(--shadow-md);
-  background-color: var(--color-purple);
+  border: var(--border-card);
+  box-shadow: var(--shadow-card-md);
+  background-color: var(--bg-hero);
 }
 
 .site-header.is-floating .container {
@@ -96,6 +97,38 @@
   gap: 0.75rem;
 }
 
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: var(--border-card);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: var(--shadow-card-sm);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.theme-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-icon--sun {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-icon--moon {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-icon--sun {
+  display: block;
+  color: var(--color-yellow);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -142,7 +175,7 @@
 
 /* Hero Area */
 .hero {
-  background-color: var(--color-purple);
+  background-color: var(--bg-hero);
   color: var(--color-white);
   flex: 1;
   display: flex;

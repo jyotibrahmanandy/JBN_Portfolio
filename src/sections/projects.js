@@ -2,53 +2,60 @@ const GITHUB_REPOS_URL = 'https://github.com/jyotibrahmanandy?tab=repositories';
 
 const PROJECTS = [
   {
-    id: 'geospatial',
-    tab: 'Geospatial AI',
+    id: 'nids',
+    tab: 'Cybersecurity ML',
     theme: 'yellow',
-    title: 'AI-integrated geospatial tech for Earth and coastal monitoring',
-    description: 'Coastal and land-cover monitoring from satellite imagery.',
-    tags: ['Earth Engine', 'Python'],
-    repoUrl: GITHUB_REPOS_URL,
+    title: 'Network intrusion detection system',
+    description:
+      'ML-based system detecting and classifying DoS, Probe, R2L, and U2R intrusions on the NSL-KDD dataset.',
+    tags: ['Python', 'Scikit-learn', 'Flask'],
+    repoUrl: 'https://github.com/jyotibrahmanandy/Network-Intrusion-Detection-System',
     visual: `
-      <svg viewBox="0 0 220 170" fill="none" aria-hidden="true">
-        <circle cx="110" cy="85" r="54" fill="#5A2BE2" stroke="#17122B" stroke-width="2.5"/>
-        <path d="M84 52c14 6 20 20 14 34-5 12-18 16-26 24-7-15-8-38 12-58Z" fill="#A8F0D1"/>
-        <path d="M136 62c16 14 19 37 6 53-9 2-19-7-20-18-1-12 6-24 14-35Z" fill="#A8F0D1"/>
-        <ellipse cx="110" cy="85" rx="54" ry="22" stroke="#A8F0D1" stroke-width="1.5" opacity="0.65"/>
-        <ellipse cx="110" cy="85" rx="26" ry="54" stroke="#A8F0D1" stroke-width="1.5" opacity="0.65"/>
-        <g transform="rotate(-24 110 85)">
-          <ellipse cx="110" cy="85" rx="88" ry="23" stroke="#17122B" stroke-width="2.5"/>
-          <rect x="184" y="75" width="16" height="12" rx="2" fill="#FFD23F" stroke="#17122B" stroke-width="2.5"/>
-        </g>
+      <svg class="proj-svg proj-svg--nids" viewBox="0 0 220 170" fill="none" aria-hidden="true">
+        <line x1="42" y1="54" x2="110" y2="85" stroke="#17122B" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <line x1="42" y1="122" x2="110" y2="85" stroke="#17122B" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <line x1="178" y1="54" x2="110" y2="85" stroke="#17122B" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <line x1="178" y1="122" x2="110" y2="85" stroke="#17122B" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle class="nids-node" cx="42" cy="54" r="10" fill="#FF6A3D" stroke="#17122B" stroke-width="2.5"/>
+        <circle class="nids-node" cx="42" cy="122" r="10" fill="#A8F0D1" stroke="#17122B" stroke-width="2.5"/>
+        <circle class="nids-node" cx="178" cy="54" r="10" fill="#FF6FB7" stroke="#17122B" stroke-width="2.5"/>
+        <circle class="nids-node" cx="178" cy="122" r="10" fill="#5A2BE2" stroke="#17122B" stroke-width="2.5"/>
+        <path
+          class="nids-shield"
+          d="M110 26 154 44v34c0 30-19 52-44 63-25-11-44-33-44-63V44l44-18Z"
+          fill="#5A2BE2"
+          stroke="#17122B"
+          stroke-width="3"
+        />
+        <path
+          class="nids-check"
+          d="m94 84 11 11 23-24"
+          stroke="#A8F0D1"
+          stroke-width="5.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
     `
   },
   {
-    id: 'ml',
-    tab: 'Machine learning',
+    id: 'solar',
+    tab: 'Computer vision',
     theme: 'pink',
-    title: 'Student scholarship prediction',
-    description: 'A machine learning pipeline that predicts scholarship outcomes.',
-    tags: ['Python', 'Scikit-learn'],
-    repoUrl: GITHUB_REPOS_URL,
+    title: 'Solar cell quality control',
+    description:
+      'MobileNetV2 transfer-learning classifier for solar-cell electroluminescence defects (96% test accuracy), served via FastAPI and React with OpenCV diagnostic overlays.',
+    tags: ['MobileNetV2', 'FastAPI', 'React', 'OpenCV'],
+    repoUrl: 'https://github.com/jyotibrahmanandy/solar-cell-quality-control',
     visual: `
-      <svg viewBox="0 0 220 160" fill="none" aria-hidden="true">
-        <line x1="22" y1="138" x2="196" y2="30" stroke="#17122B" stroke-width="3" stroke-dasharray="7 6"/>
-        <circle cx="46" cy="96" r="7" fill="#5A2BE2"/>
-        <circle cx="62" cy="72" r="7" fill="#5A2BE2"/>
-        <circle cx="38" cy="116" r="7" fill="#5A2BE2"/>
-        <circle cx="68" cy="98" r="7" fill="#5A2BE2"/>
-        <circle cx="84" cy="76" r="7" fill="#5A2BE2"/>
-        <circle cx="96" cy="92" r="7" fill="#5A2BE2"/>
-        <circle cx="54" cy="130" r="7" fill="#5A2BE2"/>
-        <circle cx="86" cy="122" r="7" fill="#5A2BE2"/>
-        <rect x="122" y="88" width="13" height="13" fill="#17122B"/>
-        <rect x="142" y="64" width="13" height="13" fill="#17122B"/>
-        <rect x="160" y="74" width="13" height="13" fill="#17122B"/>
-        <rect x="144" y="106" width="13" height="13" fill="#17122B"/>
-        <rect x="168" y="96" width="13" height="13" fill="#17122B"/>
-        <rect x="180" y="54" width="13" height="13" fill="#17122B"/>
-        <rect x="116" y="114" width="13" height="13" fill="#17122B"/>
+      <svg class="proj-svg proj-svg--solar" viewBox="0 0 220 170" fill="none" aria-hidden="true">
+        <rect x="34" y="28" width="152" height="114" rx="14" fill="#17122B" stroke="#17122B" stroke-width="3"/>
+        <line x1="84" y1="28" x2="84" y2="142" stroke="#A8F0D1" stroke-width="2" opacity="0.7"/>
+        <line x1="136" y1="28" x2="136" y2="142" stroke="#A8F0D1" stroke-width="2" opacity="0.7"/>
+        <line x1="34" y1="66" x2="186" y2="66" stroke="#A8F0D1" stroke-width="2" opacity="0.7"/>
+        <line x1="34" y1="104" x2="186" y2="104" stroke="#A8F0D1" stroke-width="2" opacity="0.7"/>
+        <rect class="solar-defect" x="88" y="70" width="44" height="30" rx="4" fill="#5A2BE2" stroke="#FFD23F" stroke-width="2.5"/>
+        <path class="solar-scan" d="M52 52h14v14M168 52h-14v14M52 118h14v-14M168 118h-14v-14" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/>
       </svg>
     `
   },
@@ -61,13 +68,13 @@ const PROJECTS = [
     tags: ['Tableau', 'SQL'],
     repoUrl: GITHUB_REPOS_URL,
     visual: `
-      <svg viewBox="0 0 220 150" fill="none" aria-hidden="true">
-        <rect x="26" y="98" width="22" height="36" rx="11" fill="#17122B"/>
-        <rect x="58" y="76" width="22" height="58" rx="11" fill="#17122B"/>
-        <rect x="90" y="86" width="22" height="48" rx="11" fill="#17122B"/>
-        <rect x="122" y="56" width="22" height="78" rx="11" fill="#17122B"/>
-        <rect x="154" y="66" width="22" height="68" rx="11" fill="#17122B"/>
-        <rect x="186" y="28" width="22" height="106" rx="11" fill="#FFFFFF"/>
+      <svg class="proj-svg proj-svg--bars" viewBox="0 0 220 150" fill="none" aria-hidden="true">
+        <rect class="chart-bar" x="26" y="98" width="22" height="36" rx="11" fill="#17122B"/>
+        <rect class="chart-bar" x="58" y="76" width="22" height="58" rx="11" fill="#17122B"/>
+        <rect class="chart-bar" x="90" y="86" width="22" height="48" rx="11" fill="#17122B"/>
+        <rect class="chart-bar" x="122" y="56" width="22" height="78" rx="11" fill="#17122B"/>
+        <rect class="chart-bar" x="154" y="66" width="22" height="68" rx="11" fill="#17122B"/>
+        <rect class="chart-bar" x="186" y="28" width="22" height="106" rx="11" fill="#FFFFFF"/>
       </svg>
     `
   },
@@ -80,33 +87,32 @@ const PROJECTS = [
     tags: ['ESP32', 'MQTT', 'MongoDB'],
     repoUrl: 'https://github.com/jyotibrahmanandy/IoT-Crowd-Detection-System',
     visual: `
-      <svg viewBox="0 0 200 170" fill="none" aria-hidden="true">
+      <svg class="proj-svg proj-svg--radar" viewBox="0 0 200 170" fill="none" aria-hidden="true">
         <circle cx="100" cy="85" r="64" stroke="#A8F0D1" stroke-width="2"/>
         <circle cx="100" cy="85" r="44" stroke="#A8F0D1" stroke-width="1.5"/>
         <circle cx="100" cy="85" r="24" stroke="#A8F0D1" stroke-width="1.5"/>
-        <path d="M100 85V21a64 64 0 0 1 55.4 32L100 85Z" fill="#FFD23F"/>
-        <circle cx="78" cy="67" r="6" fill="#FFFFFF"/>
-        <circle cx="67" cy="108" r="5" fill="#FFFFFF"/>
-        <circle cx="95" cy="120" r="6" fill="#FFFFFF"/>
-        <circle cx="137" cy="79" r="6" fill="#FF6FB7"/>
-        <circle cx="122" cy="103" r="6" fill="#FF6FB7"/>
+        <g class="radar-sweep">
+          <path d="M100 85V21a64 64 0 0 1 55.4 32L100 85Z" fill="#FFD23F"/>
+        </g>
+        <circle class="radar-blip" cx="78" cy="67" r="6" fill="#FFFFFF"/>
+        <circle class="radar-blip" cx="67" cy="108" r="5" fill="#FFFFFF"/>
+        <circle class="radar-blip" cx="95" cy="120" r="6" fill="#FFFFFF"/>
+        <circle class="radar-blip" cx="137" cy="79" r="6" fill="#FF6FB7"/>
+        <circle class="radar-blip" cx="122" cy="103" r="6" fill="#FF6FB7"/>
       </svg>
     `
   }
 ];
 
-const UPCOMING_PROJECTS = [
-  { title: 'Project 5', subtitle: 'Details to come' },
-  { title: 'Project 6', subtitle: 'Details to come' },
-  { title: 'Project 7', subtitle: 'Details to come' },
-  { title: 'Project 8', subtitle: 'Details to come' }
-];
-
 export function renderProjectsSection() {
   const folderMarkup = PROJECTS.map(
     (project, idx) => `
-      <article class="project-folder folder--${project.theme}" aria-labelledby="proj-${project.id}">
-        <div class="folder-tab-row folder-tab-row--pos-${idx}">
+      <article
+        class="project-folder folder--${project.theme}"
+        style="--stack-idx: ${idx};"
+        aria-labelledby="proj-${project.id}"
+      >
+        <div class="folder-tab-row folder-tab-row--pos-${idx % 4}">
           <span class="folder-tab">${project.tab}</span>
         </div>
         <div class="folder-body">
@@ -134,24 +140,12 @@ export function renderProjectsSection() {
     `
   ).join('');
 
-  const upcomingMarkup = UPCOMING_PROJECTS.map(
-    (item) => `
-      <div class="upcoming-card">
-        <p class="upcoming-title">${item.title}</p>
-        <p class="upcoming-sub">${item.subtitle}</p>
-      </div>
-    `
-  ).join('');
-
   return `
     <section id="projects" class="projects-section" aria-labelledby="projects-heading">
       <div class="container">
         <h2 id="projects-heading" class="projects-heading">Open my project files</h2>
         <div class="project-folders">
           ${folderMarkup}
-        </div>
-        <div class="upcoming-projects-grid" aria-label="Upcoming project placeholders">
-          ${upcomingMarkup}
         </div>
       </div>
     </section>

@@ -1,14 +1,14 @@
 const EDUCATION_ITEMS = [
   {
     modifier: 'btech',
-    years: '2024-now',
+    years: '2024–now',
     degree: 'B.Tech, Computer Science',
     school: 'Centurion University of Technology and Management',
     score: '8.1 CGPA'
   },
   {
     modifier: 'twelfth',
-    years: '2022-24',
+    years: '2022–24',
     degree: 'Higher Secondary Education, Science',
     school: 'Odisha Adarsha Vidyalaya, Malkangiri',
     score: 'CBSE'
@@ -25,13 +25,20 @@ const EDUCATION_ITEMS = [
 export function renderEducationSection() {
   const itemsMarkup = EDUCATION_ITEMS.map(
     (item) => `
-      <li class="edu-pill edu-pill--${item.modifier}">
-        <span class="edu-years">${item.years}</span>
-        <div class="edu-details">
-          <p class="edu-degree">${item.degree}</p>
-          <p class="edu-school">${item.school}</p>
+      <li class="edu-timeline-item edu-item--${item.modifier}">
+        <div class="edu-year-col">
+          <span class="edu-year-sticker">${item.years}</span>
         </div>
-        <span class="edu-score">${item.score}</span>
+        <div class="edu-node-col" aria-hidden="true">
+          <span class="edu-node-dot"></span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-details">
+            <p class="edu-degree">${item.degree}</p>
+            <p class="edu-school">${item.school}</p>
+          </div>
+          <span class="edu-score-pill">${item.score}</span>
+        </div>
       </li>
     `
   ).join('');
@@ -40,9 +47,12 @@ export function renderEducationSection() {
     <section id="education" class="education-section" aria-labelledby="education-heading">
       <div class="container">
         <h2 id="education-heading" class="education-heading">Where I studied</h2>
-        <ul class="education-list">
-          ${itemsMarkup}
-        </ul>
+        <div class="edu-timeline">
+          <div class="edu-spine" aria-hidden="true"></div>
+          <ul class="edu-timeline-list">
+            ${itemsMarkup}
+          </ul>
+        </div>
       </div>
     </section>
   `;

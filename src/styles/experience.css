@@ -1,0 +1,122 @@
+/* Experience Section (placed right after Projects) */
+.experience-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-exp);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.experience-heading {
+  margin: 0 0 clamp(2.25rem, 4.5vw, 3.75rem);
+  text-align: center;
+  color: var(--text-main);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.experience-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.exp-card {
+  display: grid;
+  grid-template-columns: clamp(110px, 12vw, 160px) 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: var(--border-card);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card-lg);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease-spring);
+}
+
+.exp-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--color-ink);
+}
+
+.exp-logo-box {
+  width: clamp(110px, 12vw, 160px);
+  aspect-ratio: 1;
+  background-color: var(--color-ink);
+  border: var(--border-card);
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.exp-logo-box svg,
+.exp-logo-img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+.exp-role {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.exp-company {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  color: var(--color-purple);
+}
+
+html[data-theme='dark'] .exp-company {
+  color: var(--color-yellow);
+}
+
+.exp-desc {
+  margin: 0 0 1.35rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  color: var(--text-subtle);
+  line-height: 1.55;
+}
+
+.exp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.exp-pill {
+  display: inline-block;
+  padding: 0.35rem 1.05rem;
+  border: 1.5px dashed var(--text-main);
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.8rem, 1.05vw, 0.98rem);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+@media (max-width: 720px) {
+  .exp-card {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-card {
+    transition: none;
+  }
+
+  .exp-card:hover {
+    transform: none;
+  }
+}
