@@ -19,11 +19,11 @@ export function renderExperienceSection() {
 
             <div>
               <h3 class="exp-role">Software Engineer Intern</h3>
-              <p class="exp-company">Diginnoya</p>
+              <p class="exp-company">Diginnoya &middot; Internship</p>
               <p class="exp-desc">Add 2 or 3 lines on what you built or fixed here.</p>
               <div class="exp-pills">
-                <span class="exp-pill">Start date to end date</span>
-                <span class="exp-pill">Location or remote</span>
+                <span class="exp-pill">Mar 2026 &ndash; Jun 2026 &middot; 4 mos</span>
+                <span class="exp-pill">Bhubaneswar, Odisha, India &middot; Remote</span>
                 <span class="exp-pill">Tools you used</span>
               </div>
             </div>

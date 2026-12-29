@@ -1,6 +1,9 @@
 const CONTACT_EMAIL = 'jyotibrahmanandy@gmail.com';
 const GITHUB_PROFILE_URL = 'https://github.com/jyotibrahmanandy';
 const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/jyotibrahmanandy/';
+const BRAND_LETTERS = Array.from('Jyotibrahma')
+  .map((ch) => `<span class="footer-letter" aria-hidden="true">${ch}</span>`)
+  .join('');
 
 export function renderContactAndFooter() {
   return `
@@ -90,7 +93,7 @@ export function renderContactAndFooter() {
 
     <footer class="site-footer">
       <div class="container">
-        <p class="footer-wordmark">Jyotibrahma</p>
+        <p class="footer-wordmark" aria-label="Jyotibrahma">${BRAND_LETTERS}</p>
         <ul class="footer-links">
           <li>
             <a

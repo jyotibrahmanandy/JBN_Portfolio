@@ -186,6 +186,17 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
   word-break: break-word;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  cursor: default;
+}
+
+.footer-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform;
+  user-select: none;
 }
 
 .footer-links {

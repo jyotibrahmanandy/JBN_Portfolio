@@ -29,6 +29,7 @@ import { initEducationMotion } from './motion/educationMotion.js';
 import { initProjectsMotion } from './motion/projectsMotion.js';
 import { initExperienceMotion } from './motion/experienceMotion.js';
 import { initGitHubMotion } from './motion/githubMotion.js';
+import { initFooterMotion } from './motion/footerMotion.js';
 import { initThemeToggle } from './utils/theme.js';
 
 const app = document.querySelector('#app');
@@ -62,4 +63,5 @@ if (app) {
   initProjectsMotion();
   initExperienceMotion();
   initGitHubMotion();
+  initFooterMotion();
 }
