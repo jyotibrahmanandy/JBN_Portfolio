@@ -352,15 +352,16 @@
   color: var(--text-main);
 }
 
-@media (max-width: 780px) {
+@media (max-width: 960px) {
   .about-grid {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
+    gap: 2.25rem;
   }
 
   .id-card {
-    width: min(100%, 340px);
+    width: min(100%, 360px);
     text-align: left;
   }
 
@@ -371,10 +372,11 @@
   .about-stats {
     margin-inline: auto;
     width: 100%;
+    max-width: 620px;
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 720px) {
   .edu-spine,
   .edu-node-col {
     display: none;
@@ -395,14 +397,24 @@
     gap: 0.9rem;
     padding: 1.25rem;
   }
+}
 
+@media (max-width: 520px) {
   .about-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.65rem;
+    gap: 0.55rem;
   }
 
   .stat-card {
-    padding: 0.8rem 0.65rem;
+    padding: 0.8rem 0.55rem;
+  }
+
+  .stat-value {
+    font-size: 1.55rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
   }
 }
 

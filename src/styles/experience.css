@@ -109,6 +109,12 @@ html[data-theme='dark'] .exp-company {
     grid-template-columns: 1fr;
     gap: 1.15rem;
   }
+
+  .exp-logo-box {
+    width: 88px;
+    border-radius: 16px;
+    padding: 0.9rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

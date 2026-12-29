@@ -25,13 +25,21 @@
 .project-folder {
   position: relative;
   z-index: calc(1 + var(--stack-idx, 0));
+  cursor: pointer;
+  transition: transform 220ms var(--ease-spring);
 }
 
 .project-folder + .project-folder {
   margin-top: -1.85rem;
 }
 
-@media (min-width: 781px) {
+/* Peek up from stack on hover (matching reference video) */
+.project-folder:hover,
+.project-folder:focus-within {
+  transform: translateY(-14px);
+}
+
+@media (min-width: 960px) {
   .project-folder {
     position: sticky;
     top: calc(86px + var(--stack-idx, 0) * 20px);
@@ -72,10 +80,12 @@
   position: relative;
   z-index: 2;
   margin-bottom: -2px;
+  cursor: pointer;
   transition: transform var(--dur-hover) var(--ease-spring);
 }
 
-.project-folder:hover .folder-tab {
+.project-folder:hover .folder-tab,
+.folder-tab:focus-visible {
   transform: translateY(-8px);
 }
 
@@ -94,37 +104,43 @@
 
 /* Color variants matching reference */
 .folder--yellow .folder-tab,
-.folder--yellow .folder-body {
+.folder--yellow .folder-body,
+.dossier-shell.folder--yellow {
   background-color: var(--color-yellow);
   color: var(--color-ink);
 }
 
 .folder--pink .folder-tab,
-.folder--pink .folder-body {
+.folder--pink .folder-body,
+.dossier-shell.folder--pink {
   background-color: var(--color-pink);
   color: var(--color-ink);
 }
 
 .folder--orange .folder-tab,
-.folder--orange .folder-body {
+.folder--orange .folder-body,
+.dossier-shell.folder--orange {
   background-color: var(--color-orange);
   color: var(--color-ink);
 }
 
 .folder--green .folder-tab,
-.folder--green .folder-body {
+.folder--green .folder-body,
+.dossier-shell.folder--green {
   background-color: var(--color-green);
   color: var(--color-white);
 }
 
 .folder--mint .folder-tab,
-.folder--mint .folder-body {
+.folder--mint .folder-body,
+.dossier-shell.folder--mint {
   background-color: var(--color-mint);
   color: var(--color-ink);
 }
 
 .folder--purple .folder-tab,
-.folder--purple .folder-body {
+.folder--purple .folder-body,
+.dossier-shell.folder--purple {
   background-color: var(--color-purple);
   color: var(--color-white);
 }
@@ -160,6 +176,13 @@
   font-weight: 600;
 }
 
+.folder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
 .folder-cta {
   display: inline-flex;
   align-items: center;
@@ -186,6 +209,165 @@
   height: auto;
 }
 
+/* Open Project Dossier Modal (inspired by reference pin) */
+.dossier-dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  max-width: min(760px, calc(100% - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+
+.dossier-dialog::backdrop {
+  background: rgba(18, 14, 36, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+.dossier-shell {
+  border: var(--border-ink);
+  border-radius: 26px;
+  box-shadow: 8px 8px 0 var(--color-ink);
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  max-height: 86svh;
+  overflow-y: auto;
+  will-change: transform, opacity;
+}
+
+.dossier-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.dossier-tab-pill {
+  display: inline-block;
+  padding: 0.35rem 1.15rem;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.dossier-close-btn {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-pill);
+  padding: 0.38rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dossier-paper {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: var(--border-card);
+  border-radius: 18px;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  background-image: linear-gradient(to bottom, transparent 27px, rgba(128, 128, 160, 0.12) 28px);
+  background-size: 100% 28px;
+}
+
+.dossier-paper-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.dossier-file-stamp {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 2px dashed var(--color-pink);
+  color: var(--color-pink);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.dossier-category-tag {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-subtle);
+}
+
+.dossier-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.dossier-block {
+  margin-bottom: 1.25rem;
+}
+
+.dossier-label {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+}
+
+.dossier-problem {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.dossier-tools-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0.75rem;
+}
+
+.dossier-tool-card {
+  background-color: var(--bg-page);
+  border: var(--border-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card-sm);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dossier-tool-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.dossier-tool-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-subtle);
+}
+
+.dossier-footer {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
 @media (max-width: 780px) {
   .folder-tab-row--pos-1,
   .folder-tab-row--pos-2 {
@@ -194,8 +376,14 @@
     padding-right: 1.25rem;
   }
 
+  .folder-tab {
+    padding: 0.45rem 1.35rem;
+  }
+
   .folder-body {
     grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem 2.6rem;
+    gap: 1.25rem;
   }
 
   .folder-visual {
@@ -203,7 +391,7 @@
   }
 
   .folder-visual svg {
-    width: 150px;
+    width: 140px;
   }
 }
 
@@ -211,13 +399,17 @@
   .project-folder {
     position: relative;
     top: auto;
+    transition: none;
   }
 
   .folder-tab {
     transition: none;
   }
 
-  .project-folder:hover .folder-tab {
+  .project-folder:hover,
+  .project-folder:focus-within,
+  .project-folder:hover .folder-tab,
+  .folder-tab:focus-visible {
     transform: none;
   }
 }

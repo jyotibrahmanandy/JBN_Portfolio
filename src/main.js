@@ -8,6 +8,7 @@ import './styles/experience.css';
 import './styles/github.css';
 import './styles/toolkit.css';
 import './styles/contact-footer.css';
+import './styles/side-player.css';
 
 import { renderHeroSection, initHeroInteractions } from './sections/hero.js';
 import { renderAboutSection } from './sections/about.js';
@@ -31,6 +32,7 @@ import { initExperienceMotion } from './motion/experienceMotion.js';
 import { initGitHubMotion } from './motion/githubMotion.js';
 import { initFooterMotion } from './motion/footerMotion.js';
 import { initThemeToggle } from './utils/theme.js';
+import { initSideMusicPlayer } from './components/sidePlayer.js';
 
 const app = document.querySelector('#app');
 
@@ -64,4 +66,5 @@ if (app) {
   initExperienceMotion();
   initGitHubMotion();
   initFooterMotion();
+  initSideMusicPlayer();
 }

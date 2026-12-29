@@ -177,9 +177,10 @@ function attachCalendarTooltips(grid, tooltip) {
     const cardRect = card.getBoundingClientRect();
     const cellRect = cell.getBoundingClientRect();
 
-    const left = cellRect.left - cardRect.left + cellRect.width / 2;
+    const rawLeft = cellRect.left - cardRect.left + cellRect.width / 2;
+    const clampedLeft = Math.max(72, Math.min(cardRect.width - 72, rawLeft));
     const top = cellRect.top - cardRect.top - 8;
-    tooltip.style.left = `${left}px`;
+    tooltip.style.left = `${clampedLeft}px`;
     tooltip.style.top = `${top}px`;
   }
 

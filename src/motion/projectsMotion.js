@@ -7,11 +7,39 @@ gsap.registerPlugin(ScrollTrigger);
  * Section 4 (Projects) motion:
  * - Folder illustrations animate on scroll reveal and/or hover.
  * - Radar sweep & blips pause when off-screen or when tab is hidden.
+ * - Dossier popup animates open like a pulled & tilted folder sheet.
  */
 export function initProjectsMotion() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const section = document.querySelector('#projects');
   if (!section || reducedMotion) return;
+
+  // 0. Dossier pop-open animation (inspired by reference video)
+  const dialog = section.querySelector('#project-dossier-dialog');
+  const shell = section.querySelector('#dossier-shell');
+  const paper = section.querySelector('#dossier-paper');
+  if (dialog && shell && paper) {
+    dialog.addEventListener('dossier:opened', () => {
+      const toolCards = paper.querySelectorAll('.dossier-tool-card');
+      gsap.fromTo(
+        shell,
+        { rotation: -5, scale: 0.84, y: 36, opacity: 0 },
+        { rotation: 0, scale: 1, y: 0, opacity: 1, duration: 0.48, ease: 'back.out(1.3)' }
+      );
+      gsap.fromTo(
+        paper,
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.36, delay: 0.1, ease: 'power2.out' }
+      );
+      if (toolCards.length) {
+        gsap.fromTo(
+          toolCards,
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.32, stagger: 0.05, delay: 0.18, ease: 'back.out(1.4)' }
+        );
+      }
+    });
+  }
 
   // 1. NIDS: nodes pop in & checkmark draws itself
   const nidsFolder = section.querySelector('.folder--yellow');

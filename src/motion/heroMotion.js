@@ -14,6 +14,9 @@ export function initHeroMotion() {
   const anchors = Array.from(document.querySelectorAll('.sticker-anchor'));
   const stars = Array.from(document.querySelectorAll('.hero-star'));
   const marqueeBar = document.querySelector('.marquee-bar');
+  const eyesBtn = document.querySelector('#hero-get-in-touch');
+  const eyeSockets = Array.from(document.querySelectorAll('#hero-get-in-touch .eye-socket'));
+  const eyePupils = Array.from(document.querySelectorAll('#hero-get-in-touch .eye-pupil'));
 
   if (reducedMotion) {
     return;
@@ -64,6 +67,35 @@ export function initHeroMotion() {
     })
   );
 
+  // "Searching someone" eyes timeline on Get in touch button
+  let trackingPointerEyes = false;
+  let searchTl = null;
+  if (eyePupils.length && eyeSockets.length) {
+    searchTl = gsap.timeline({ repeat: -1, repeatDelay: 0.35, delay: 0.8 });
+    searchTl
+      .to(eyePupils, { x: -6, y: 4, duration: 0.38, ease: 'power2.inOut' })
+      .to(eyePupils, { x: -6, y: 4, duration: 0.35 })
+      .to(eyePupils, { x: 6, y: 4, duration: 0.45, ease: 'power2.inOut' })
+      .to(eyePupils, { x: 6, y: -4, duration: 0.35, ease: 'power2.inOut' })
+      .to(eyeSockets, {
+        scaleY: 0.12,
+        duration: 0.08,
+        yoyo: true,
+        repeat: 1,
+        ease: 'power1.inOut'
+      })
+      .to(eyePupils, { x: -5, y: -4, duration: 0.4, ease: 'power2.inOut' })
+      .to(eyePupils, { x: 0, y: 1, duration: 0.35, ease: 'power2.out' })
+      .to(eyeSockets, {
+        scaleY: 0.12,
+        duration: 0.08,
+        yoyo: true,
+        repeat: 1,
+        delay: 0.3,
+        ease: 'power1.inOut'
+      });
+  }
+
   let heroVisible = true;
   let marqueeVisible = true;
 
@@ -73,6 +105,11 @@ export function initHeroMotion() {
       if (activeHero) tween.resume();
       else tween.pause();
     });
+
+    if (searchTl) {
+      if (activeHero && !trackingPointerEyes) searchTl.resume();
+      else searchTl.pause();
+    }
 
     if (marqueeBar) {
       marqueeBar.classList.toggle('is-paused', !marqueeVisible || document.hidden);
@@ -189,11 +226,40 @@ export function initHeroMotion() {
             overwrite: 'auto'
           });
         });
+
+        // When hovering near Get in touch button, eyes lock on pointer
+        if (eyesBtn && eyePupils.length) {
+          const btnRect = eyesBtn.getBoundingClientRect();
+          const cx = btnRect.left + btnRect.width / 2;
+          const cy = btnRect.top + btnRect.height / 2;
+          const dx = event.clientX - cx;
+          const dy = event.clientY - cy;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 240) {
+            trackingPointerEyes = true;
+            syncLoopStates();
+            const angle = Math.atan2(dy, dx);
+            const mag = Math.min(7, dist / 24);
+            gsap.to(eyePupils, {
+              x: Math.cos(angle) * mag,
+              y: Math.sin(angle) * mag,
+              duration: 0.16,
+              ease: 'power2.out',
+              overwrite: 'auto'
+            });
+          } else if (trackingPointerEyes) {
+            trackingPointerEyes = false;
+            syncLoopStates();
+          }
+        }
       },
       { passive: true }
     );
 
     hero.addEventListener('pointerleave', () => {
+      trackingPointerEyes = false;
+      syncLoopStates();
       anchors.forEach((anchor) => {
         gsap.to(anchor, {
           x: 0,

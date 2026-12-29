@@ -44,6 +44,10 @@
   gap: clamp(1.1rem, 2vw, 1.6rem);
 }
 
+.github-grid > * {
+  min-width: 0;
+}
+
 .gh-row-top {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -57,6 +61,7 @@
 }
 
 .gh-card {
+  min-width: 0;
   border: var(--border-card);
   border-radius: 20px;
   box-shadow: var(--shadow-card-md);
@@ -351,10 +356,27 @@ html[data-theme='dark'] .cal-cell[data-level='0'] {
   background-color: var(--color-orange);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1080px) {
+  .gh-row-top,
+  .gh-row-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gh-row-top > :last-child,
+  .gh-row-bottom > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
   .gh-row-top,
   .gh-row-bottom {
     grid-template-columns: 1fr;
+  }
+
+  .gh-row-top > :last-child,
+  .gh-row-bottom > :first-child {
+    grid-column: auto;
   }
 }
 

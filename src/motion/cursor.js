@@ -7,7 +7,7 @@ export function initCustomCursor() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!isFineMouse || reducedMotion) {
-    return () => {};
+    return () => { };
   }
 
   const dot = document.createElement('div');
@@ -68,10 +68,11 @@ export function initCustomCursor() {
     dot.classList.remove('is-hidden');
     ring.classList.remove('is-hidden');
 
-    const isButtonOrLink = Boolean(target.closest('a, button, [role="button"]'));
+    const isFolderTab = Boolean(target.closest('.folder-tab'));
+    const isButtonOrLink = Boolean(target.closest('a, button, [role="button"]')) && !isFolderTab;
     const isFolder = Boolean(target.closest('.project-folder'));
 
-    if (isFolder && !isButtonOrLink) {
+    if ((isFolder || isFolderTab) && !isButtonOrLink) {
       ring.classList.add('is-folder');
       ring.classList.remove('is-interactive');
     } else if (isButtonOrLink) {

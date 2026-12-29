@@ -157,7 +157,13 @@ export function renderHeroSection() {
 
             <div class="hero-ctas">
               <a class="btn btn-pill-yellow" href="#projects">Explore projects</a>
-              <a class="btn btn-pill-outline" href="#contact">Get in touch</a>
+              <a class="btn btn-pill-eyes" href="#contact" id="hero-get-in-touch">
+                <span>Get in touch</span>
+                <span class="eyes-pair" aria-hidden="true">
+                  <span class="eye-socket"><span class="eye-pupil"></span></span>
+                  <span class="eye-socket"><span class="eye-pupil"></span></span>
+                </span>
+              </a>
             </div>
           </div>
         </div>

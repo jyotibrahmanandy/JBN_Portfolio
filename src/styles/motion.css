@@ -20,6 +20,7 @@
 
 /* Custom Cursor (mouse devices only) */
 @media (hover: hover) and (pointer: fine) {
+
   body.has-custom-cursor,
   body.has-custom-cursor a,
   body.has-custom-cursor button,
@@ -109,7 +110,10 @@
   opacity: 0;
 }
 
-@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+@media (prefers-reduced-motion: reduce),
+(hover: none),
+(pointer: coarse) {
+
   .custom-cursor-dot,
   .custom-cursor-ring {
     display: none !important;

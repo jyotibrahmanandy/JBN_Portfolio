@@ -181,13 +181,12 @@
 .footer-wordmark {
   margin: 0 0 1.6rem;
   color: var(--color-yellow);
-  font-size: clamp(3.2rem, 12vw, 9.5rem);
+  font-size: clamp(2.35rem, 11.2vw, 9.5rem);
   font-weight: 900;
   line-height: 0.98;
   letter-spacing: -0.03em;
-  word-break: break-word;
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   cursor: default;
 }
@@ -264,13 +263,27 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .postcard {
     grid-template-columns: 1fr;
   }
 
   .postcard-left {
     border-right: 0;
-    border-bottom: 2px dashed var(--color-ink);
+    border-bottom: 2px dashed var(--text-main);
+  }
+}
+
+@media (max-width: 480px) {
+  .postcard-stamp {
+    top: -16px;
+    right: 16px;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.98rem;
+  }
+
+  .postcard-left,
+  .postcard-right {
+    padding: 1.5rem 1.25rem;
   }
 }
