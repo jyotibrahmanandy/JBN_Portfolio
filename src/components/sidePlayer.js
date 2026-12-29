@@ -164,7 +164,21 @@ export function initSideMusicPlayer() {
     return;
   }
 
-  // Sync side thumb position & clock dial with page scroll
+  // Sync side thumb position, clock dial & underlying background contrast
+  const lightSectionIds = new Set(['about', 'projects', 'github']);
+  let scrollHideTimer = null;
+
+  function showPillOnScroll() {
+    dock.classList.add('is-scrolling');
+    if (scrollHideTimer !== null) {
+      window.clearTimeout(scrollHideTimer);
+    }
+    scrollHideTimer = window.setTimeout(() => {
+      dock.classList.remove('is-scrolling');
+      scrollHideTimer = null;
+    }, 1400);
+  }
+
   function updateScrollDock() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
@@ -175,10 +189,39 @@ export function initSideMusicPlayer() {
     dock.style.setProperty('--dock-offset', `${offset.toFixed(1)}px`);
     dock.style.setProperty('--dock-offset-clamped', `${Math.min(offset, maxExpandedOffset).toFixed(1)}px`);
     dock.style.setProperty('--dial-deg', `${(ratio * 360).toFixed(1)}deg`);
+
+    const isDarkTheme = document.documentElement.dataset.theme === 'dark';
+    if (isDarkTheme) {
+      dock.classList.remove('is-on-light');
+      return;
+    }
+
+    const triggerRect = trigger.getBoundingClientRect();
+    const probeY = Math.min(window.innerHeight - 10, Math.max(10, triggerRect.top + triggerRect.height / 2));
+    const sections = document.querySelectorAll('section[id], footer');
+    let onLight = false;
+    for (const sec of sections) {
+      const r = sec.getBoundingClientRect();
+      if (probeY >= r.top && probeY <= r.bottom) {
+        onLight = lightSectionIds.has(sec.id);
+        break;
+      }
+    }
+    dock.classList.toggle('is-on-light', onLight);
   }
 
-  window.addEventListener('scroll', updateScrollDock, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      updateScrollDock();
+      showPillOnScroll();
+    },
+    { passive: true }
+  );
   window.addEventListener('resize', updateScrollDock, { passive: true });
+  document.querySelector('#theme-toggle-btn')?.addEventListener('click', () => {
+    window.requestAnimationFrame(updateScrollDock);
+  });
   updateScrollDock();
 
   // Keep side clock updated

@@ -15,80 +15,81 @@
   transition: transform 220ms var(--ease-spring);
 }
 
-/* Compact Side Pill — collapses to thin edge bar on mouse devices until hovered */
+/* Compact Side Pill — appears on scroll or right-edge hover/focus */
 .side-pill-trigger {
-  width: 36px;
-  height: 106px;
+  width: 38px;
+  height: 108px;
   padding: 6px 4px 8px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-purple);
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--color-white);
-  border: var(--border-ink);
-  box-shadow: var(--shadow-sm);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 16px rgba(15, 10, 35, 0.14);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
   cursor: pointer;
+  opacity: 0;
+  transform: translateX(14px);
+  pointer-events: none;
   transition:
-    width 220ms var(--ease-spring),
-    height 220ms var(--ease-spring),
-    padding 200ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform var(--dur-hover) var(--ease-spring);
+    opacity 220ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow var(--dur-hover) var(--ease-spring),
+    transform 220ms var(--ease-spring);
 }
 
-.side-dial,
-.side-note-icon,
-.side-clock {
-  transition: opacity 150ms ease, transform 200ms var(--ease-spring);
+.side-dock.is-scrolling .side-pill-trigger,
+.side-dock:hover .side-pill-trigger,
+.side-dock:focus-within .side-pill-trigger {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .side-pill-trigger {
-    width: 8px;
-    height: 76px;
-    padding: 0;
-    border-color: var(--color-ink);
-    background-color: var(--color-yellow);
-    box-shadow: 2px 2px 0 var(--color-ink);
-  }
+.side-pill-trigger:hover,
+.side-pill-trigger:focus-visible {
+  background-color: rgba(255, 255, 255, 0.24);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
 
-  .side-dock.is-playing .side-pill-trigger {
-    background-color: var(--color-mint);
-  }
+/* Over light backgrounds in Light Mode, switch pill ink for readability while staying transparent */
+.side-dock.is-on-light .side-pill-trigger {
+  background-color: rgba(23, 18, 43, 0.08);
+  color: var(--color-ink);
+  border-color: rgba(23, 18, 43, 0.45);
+}
 
-  .side-pill-trigger .side-dial,
-  .side-pill-trigger .side-note-icon,
-  .side-pill-trigger .side-clock {
-    opacity: 0;
-    transform: scale(0.4);
-    pointer-events: none;
-  }
+.side-dock.is-on-light .side-pill-trigger:hover,
+.side-dock.is-on-light .side-pill-trigger:focus-visible {
+  background-color: rgba(23, 18, 43, 0.16);
+}
 
-  .side-dock:hover .side-pill-trigger,
-  .side-dock:focus-within .side-pill-trigger {
-    width: 36px;
-    height: 106px;
-    padding: 6px 4px 8px;
-    background-color: var(--color-purple);
-    border-color: var(--color-ink);
-    box-shadow: var(--shadow-sm);
-  }
+.side-dock.is-on-light .side-note-icon,
+.side-dock.is-on-light .side-clock {
+  color: var(--color-ink);
+}
 
-  .side-dock:hover .side-pill-trigger .side-dial,
-  .side-dock:hover .side-pill-trigger .side-note-icon,
-  .side-dock:hover .side-pill-trigger .side-clock,
-  .side-dock:focus-within .side-pill-trigger .side-dial,
-  .side-dock:focus-within .side-pill-trigger .side-note-icon,
-  .side-dock:focus-within .side-pill-trigger .side-clock {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
-  }
+.side-dock.is-on-light .side-clock-ampm {
+  color: var(--color-purple);
+}
+
+html[data-theme='dark'] .side-pill-trigger {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  border-color: rgba(247, 246, 251, 0.45);
+}
+
+html[data-theme='dark'] .side-pill-trigger:hover,
+html[data-theme='dark'] .side-pill-trigger:focus-visible {
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .side-dock.is-expanded .side-pill-trigger {
@@ -470,6 +471,12 @@
   .player-ctrl-btn,
   .player-play-btn {
     transition: none;
+  }
+
+  .side-pill-trigger {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 
   .side-dock.is-playing .side-note-icon,
