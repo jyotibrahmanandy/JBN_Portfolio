@@ -77,22 +77,26 @@ export function initScrollSystem() {
   window.addEventListener('resize', updateProgressAndNav, { passive: true });
   updateProgressAndNav();
 
-  // Active section highlight
-  const sections = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href')?.slice(1);
-      return id ? document.getElementById(id) : null;
-    })
-    .filter(Boolean);
+  // Active section highlight (include #hero so top of page clears section pills)
+  const heroEl = document.getElementById('hero');
+  const observedSections = [
+    ...(heroEl ? [heroEl] : []),
+    ...navLinks
+      .map((link) => {
+        const id = link.getAttribute('href')?.slice(1);
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean)
+  ];
 
   function setActiveLink(id) {
     navLinks.forEach((link) => {
-      const matches = link.getAttribute('href') === `#${id}`;
+      const matches = id !== 'hero' && link.getAttribute('href') === `#${id}`;
       link.classList.toggle('is-active', matches);
     });
   }
 
-  if (sections.length > 0 && 'IntersectionObserver' in window) {
+  if (observedSections.length > 0 && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -105,7 +109,7 @@ export function initScrollSystem() {
       { rootMargin: '-30% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
     );
 
-    sections.forEach((section) => observer.observe(section));
+    observedSections.forEach((section) => observer.observe(section));
   }
 
   // Smooth anchor scrolling leaving space for floating nav
