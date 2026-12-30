@@ -392,20 +392,20 @@ html[data-theme='dark'] .theme-icon--sun {
   color: var(--color-mint);
 }
 
-/* Marquee Tech Icon Strip */
+/* Marquee Ticker */
 .marquee-bar {
-  background-color: #08070f;
-  color: var(--color-white);
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
   border-top: var(--border-ink);
   border-bottom: var(--border-ink);
   overflow: hidden;
-  padding-block: clamp(0.65rem, 1.2vh, 0.9rem);
+  padding-block: clamp(0.65rem, 1.25vh, 0.95rem);
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
+  animation: marquee-scroll 26s linear infinite;
 }
 
 .marquee-bar:hover .marquee-track,
@@ -417,30 +417,16 @@ html[data-theme='dark'] .theme-icon--sun {
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2vw, 1.75rem);
-  padding-right: clamp(1rem, 2vw, 1.75rem);
+  gap: 2rem;
+  padding-right: 2rem;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem);
   white-space: nowrap;
 }
 
-.marquee-icon-tile {
-  width: clamp(38px, 4.2vh, 46px);
-  height: clamp(38px, 4.2vh, 46px);
-  border-radius: 12px;
-  display: inline-grid;
-  place-items: center;
-  padding: 7px;
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform var(--dur-hover) var(--ease-spring);
-}
-
-.marquee-icon-tile:hover {
-  transform: translateY(-3px) scale(1.1);
-}
-
-.marquee-icon-tile svg {
-  width: 100%;
-  height: 100%;
+.marquee-dot {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 @keyframes marquee-scroll {
@@ -460,14 +446,6 @@ html[data-theme='dark'] .theme-icon--sun {
 
   .marquee-track {
     animation: none;
-  }
-
-  .marquee-icon-tile {
-    transition: none;
-  }
-
-  .marquee-icon-tile:hover {
-    transform: none;
   }
 
   .sticker-pill {
