@@ -12,7 +12,7 @@ import './styles/side-player.css';
 
 import { renderHeroSection, initHeroInteractions } from './sections/hero.js';
 import { renderAboutSection } from './sections/about.js';
-import { renderEducationSection } from './sections/education.js';
+import { renderEducationSection, initEducationInteractions } from './sections/education.js';
 import { renderProjectsSection, initProjectsInteractions } from './sections/projects.js';
 import { renderExperienceSection } from './sections/experience.js';
 import { renderGitHubSection, initGitHubSection } from './sections/github.js';
@@ -58,7 +58,8 @@ if (app) {
   initContactAndFooterInteractions(app);
 
   initCustomCursor();
-  initScrollSystem();
+  const scrollControl = initScrollSystem();
+  initEducationInteractions(app, scrollControl);
   initHeroMotion();
   initAboutMotion();
   initEducationMotion();

@@ -132,5 +132,13 @@ export function initScrollSystem() {
     });
   });
 
-  return { lenis };
+  return {
+    lenis,
+    pauseScroll() {
+      lenis?.stop();
+    },
+    resumeScroll() {
+      lenis?.start();
+    }
+  };
 }
