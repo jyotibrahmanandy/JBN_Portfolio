@@ -1,0 +1,372 @@
+/* Section 3.5: Certifications (Clothesline) */
+.certifications-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-certs);
+  padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
+  overflow-x: clip;
+}
+
+.certifications-section[hidden] {
+  display: none;
+}
+
+/* Keep 8 nav links + actions fitting cleanly inside the floating pill nav */
+.site-header.is-floating:has(.nav-links--with-certs) {
+  width: min(1240px, calc(100% - 2rem));
+}
+
+.site-header.is-floating:has(.nav-links--with-certs) .navbar {
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.site-header.is-floating .nav-links--with-certs {
+  gap: clamp(0.35rem, 1vw, 1.25rem);
+}
+
+.site-header:has(.nav-links--with-certs) .nav-links a {
+  font-size: clamp(0.86rem, 0.98vw, 1.04rem);
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+}
+
+.site-header:has(.nav-links--with-certs) .theme-toggle,
+.site-header:has(.nav-links--with-certs) .nav-cta-desktop {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.certifications-header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.certifications-heading {
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.certifications-subtitle {
+  margin: 0.7rem auto 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.98rem, 1.3vw, 1.2rem);
+  font-weight: 500;
+}
+
+.cert-dev-note {
+  display: inline-block;
+  margin: 0.9rem auto 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed rgba(255, 255, 255, 0.65);
+  background-color: rgba(23, 18, 43, 0.28);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cert-dev-note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78em;
+}
+
+.cert-clothesline-stage {
+  position: relative;
+  width: min(100%, 1340px);
+  margin-inline: auto;
+  padding-top: 1rem;
+}
+
+.cert-clothesline-stage--cols-3 {
+  width: min(100%, 1020px);
+}
+
+.cert-clothesline-stage--cols-2 {
+  width: min(100%, 690px);
+}
+
+.cert-clothesline-stage--cols-1 {
+  width: min(100%, 360px);
+}
+
+/* Main yellow clothesline running across the desktop row */
+.cert-clothesline-wire {
+  position: absolute;
+  top: calc(1rem + 10px);
+  left: -1rem;
+  right: -1rem;
+  height: 5px;
+  background-color: var(--color-yellow);
+  border-radius: var(--radius-pill);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cert-grid {
+  --cert-gap: clamp(1.25rem, 2.2vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(var(--cert-cols, 4), minmax(0, 1fr));
+  gap: clamp(2.4rem, 3.5vw, 3rem) var(--cert-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.cert-item {
+  position: relative;
+  padding-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 50% 0%;
+  transform: rotate(var(--cert-tilt, 0deg));
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    filter var(--dur-hover) ease;
+}
+
+/* Individual clothesline segments for wrapped rows */
+.cert-item::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(var(--cert-gap) * -0.5);
+  right: calc(var(--cert-gap) * -0.5);
+  height: 5px;
+  background-color: var(--color-yellow);
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+.cert-item:nth-child(n + 5)::before {
+  display: block;
+}
+
+.cert-item:hover,
+.cert-item:focus-within {
+  transform: rotate(0deg) translateY(-6px);
+  z-index: 5;
+}
+
+.cert-pin {
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 50px;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 var(--color-ink));
+}
+
+.cert-pin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cert-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: var(--border-card);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card-lg);
+  padding: 0.9rem 0.9rem 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.cert-preview {
+  aspect-ratio: 16 / 11;
+  border: var(--border-ink);
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  background-color: var(--color-yellow);
+}
+
+.cert-preview--yellow {
+  background-color: var(--color-yellow);
+}
+
+.cert-preview--mint {
+  background-color: var(--color-mint);
+}
+
+.cert-preview--pink {
+  background-color: var(--color-pink);
+}
+
+.cert-preview--orange {
+  background-color: var(--color-orange);
+}
+
+.cert-preview:has(.cert-card-img) {
+  padding: 0.35rem;
+}
+
+.cert-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: var(--color-white);
+  border-radius: 9px;
+  display: block;
+}
+
+.cert-emblem {
+  width: 68%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cert-emblem-seal {
+  width: 44px;
+  height: 52px;
+  display: block;
+}
+
+.cert-emblem-bar {
+  display: block;
+  border-radius: var(--radius-pill);
+  height: 6px;
+}
+
+.cert-emblem-bar--primary {
+  width: 100%;
+  background-color: var(--color-ink);
+}
+
+.cert-emblem-bar--secondary {
+  width: 68%;
+  height: 5px;
+  background-color: rgba(23, 18, 43, 0.34);
+}
+
+.cert-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding-inline: 0.25rem;
+}
+
+.cert-card-title {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.3vw, 1.24rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.cert-card-issuer {
+  margin: 0.28rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.cert-card-date {
+  margin: 0.12rem 0 1rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-subtle);
+}
+
+.cert-card-btn {
+  margin-top: auto;
+  padding: 0.48rem 1.05rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-ink);
+  background-color: #6f6c82;
+  color: var(--color-white);
+  box-shadow: none;
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+.cert-card-btn--preview {
+  cursor: default;
+  opacity: 0.88;
+}
+
+.cert-card-btn:hover {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+html[data-theme='dark'] .cert-card-btn {
+  background-color: #463f6b;
+  border-color: rgba(247, 246, 251, 0.8);
+}
+
+html[data-theme='dark'] .cert-card-btn:hover {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+/* Tablet: 2 columns, per-item yellow wire spans wrapped rows */
+@media (max-width: 1024px) {
+  .cert-clothesline-wire {
+    display: none;
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cert-item::before {
+    display: block;
+  }
+}
+
+/* Phones: 1 column */
+@media (max-width: 640px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .cert-item {
+    max-width: 360px;
+    width: 100%;
+    margin-inline: auto;
+    transform: rotate(0deg);
+  }
+
+  .cert-item::before {
+    left: -1rem;
+    right: -1rem;
+    border-radius: var(--radius-pill);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-item {
+    transition: none;
+  }
+
+  .cert-item:hover,
+  .cert-item:focus-within {
+    transform: rotate(var(--cert-tilt, 0deg));
+  }
+}

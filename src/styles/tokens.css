@@ -16,6 +16,7 @@
   --bg-card-alt: var(--color-light);
   --bg-hero: var(--color-purple);
   --bg-edu: var(--color-green);
+  --bg-certs: var(--color-purple);
   --bg-exp: var(--color-orange);
   --bg-github: var(--color-mint);
   --bg-toolkit: var(--color-ink);
@@ -59,6 +60,7 @@ html[data-theme='dark'] {
   --bg-card-alt: #261f47;
   --bg-hero: #2d147a;
   --bg-edu: #074432;
+  --bg-certs: #2d147a;
   --bg-exp: #381814;
   --bg-github: #092c22;
   --bg-toolkit: #0b0817;

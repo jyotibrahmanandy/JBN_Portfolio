@@ -1,3 +1,5 @@
+import { hasCertifications } from './certifications.js';
+
 const CONTACT_EMAIL = 'jyotibrahmanandy@gmail.com';
 const GITHUB_PROFILE_URL = 'https://github.com/jyotibrahmanandy';
 const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/jyotibrahmanandy/';
@@ -111,6 +113,7 @@ export function renderContactAndFooter() {
             <ul class="footer-col-list">
               <li><a href="#about">About</a></li>
               <li><a href="#education">Education</a></li>
+              ${hasCertifications() ? '<li><a href="#certifications">Certifications</a></li>' : ''}
               <li><a href="#projects">Projects</a></li>
               <li><a href="#experience">Experience</a></li>
               <li><a href="#github">GitHub</a></li>

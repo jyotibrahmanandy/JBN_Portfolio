@@ -1,3 +1,5 @@
+import { hasCertifications } from './certifications.js';
+
 const MARQUEE_ITEMS = [
   'Open to internships',
   'Data analytics',
@@ -44,9 +46,13 @@ export function renderHeroSection() {
           <nav class="navbar" aria-label="Primary navigation">
             <a class="brand-wordmark" href="#top">Jyotibrahma</a>
 
-            <ul id="primary-nav-links" class="nav-links">
+            <ul
+              id="primary-nav-links"
+              class="nav-links${hasCertifications() ? ' nav-links--with-certs' : ''}"
+            >
               <li><a href="#about">About</a></li>
               <li><a href="#education">Education</a></li>
+              ${hasCertifications() ? '<li><a href="#certifications">Certifications</a></li>' : ''}
               <li><a href="#projects">Projects</a></li>
               <li><a href="#experience">Experience</a></li>
               <li><a href="#github">GitHub</a></li>
