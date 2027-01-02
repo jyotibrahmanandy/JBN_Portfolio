@@ -184,13 +184,13 @@
 
 .edu-timeline {
   position: relative;
-  width: min(100%, 1180px);
+  width: min(100%, 73.75rem);
   margin-inline: auto;
 }
 
 .edu-spine {
   position: absolute;
-  left: calc(clamp(120px, 13vw, 175px) + 1.15rem + 10px);
+  left: calc(clamp(7.5rem, 10.4vw, 11rem) + 1.15rem + 10px);
   top: 2rem;
   bottom: 2rem;
   width: 0;
@@ -209,7 +209,7 @@
 
 .edu-timeline-item {
   display: grid;
-  grid-template-columns: clamp(120px, 13vw, 175px) 22px 1fr;
+  grid-template-columns: clamp(7.5rem, 10.4vw, 11rem) 22px 1fr;
   align-items: center;
   gap: 1.15rem;
 }
@@ -484,7 +484,7 @@ html.edu-modal-open body {
 }
 
 .edu-modal-card {
-  width: min(100%, 760px);
+  width: min(100%, 47.5rem);
   max-height: calc(100svh - 2rem);
   overflow-y: auto;
   background-color: var(--bg-card);
@@ -524,8 +524,8 @@ html.edu-modal-open body {
 }
 
 .edu-modal-logo {
-  width: clamp(58px, 8vw, 76px);
-  height: clamp(58px, 8vw, 76px);
+  width: clamp(3.6rem, 6.4vw, 4.75rem);
+  height: clamp(3.6rem, 6.4vw, 4.75rem);
   flex-shrink: 0;
   background-color: var(--color-white);
   border: var(--border-ink);
@@ -569,8 +569,8 @@ html.edu-modal-open body {
 }
 
 .edu-modal-close {
-  width: 38px;
-  height: 38px;
+  width: 2.375rem;
+  height: 2.375rem;
   flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--color-white);

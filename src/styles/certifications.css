@@ -14,7 +14,7 @@
 
 /* Keep 8 nav links + actions fitting cleanly inside the floating pill nav */
 .site-header.is-floating:has(.nav-links--with-certs) {
-  width: min(1240px, calc(100% - 2rem));
+  width: min(77.5rem, calc(100% - 2rem));
 }
 
 .site-header.is-floating:has(.nav-links--with-certs) .navbar {
@@ -77,21 +77,21 @@
 
 .cert-clothesline-stage {
   position: relative;
-  width: min(100%, 1340px);
+  width: min(100%, 83.75rem);
   margin-inline: auto;
   padding-top: 1rem;
 }
 
 .cert-clothesline-stage--cols-3 {
-  width: min(100%, 1020px);
+  width: min(100%, 63.75rem);
 }
 
 .cert-clothesline-stage--cols-2 {
-  width: min(100%, 690px);
+  width: min(100%, 43rem);
 }
 
 .cert-clothesline-stage--cols-1 {
-  width: min(100%, 360px);
+  width: min(100%, 22.5rem);
 }
 
 /* Main yellow clothesline running across the desktop row */
@@ -160,8 +160,8 @@
   top: -0.35rem;
   left: 50%;
   transform: translateX(-50%);
-  width: 24px;
-  height: 50px;
+  width: 1.5rem;
+  height: 3.125rem;
   z-index: 4;
   pointer-events: none;
   filter: drop-shadow(2px 2px 0 var(--color-ink));
@@ -236,8 +236,8 @@
 }
 
 .cert-emblem-seal {
-  width: 44px;
-  height: 52px;
+  width: 2.75rem;
+  height: 3.25rem;
   display: block;
 }
 

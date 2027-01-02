@@ -25,7 +25,7 @@
 
 .exp-card {
   display: grid;
-  grid-template-columns: clamp(110px, 12vw, 160px) 1fr;
+  grid-template-columns: clamp(6.875rem, 9.6vw, 10rem) 1fr;
   align-items: center;
   gap: clamp(1.5rem, 3.5vw, 3rem);
   background-color: var(--bg-card);
@@ -45,7 +45,7 @@
 }
 
 .exp-logo-box {
-  width: clamp(110px, 12vw, 160px);
+  width: clamp(6.875rem, 9.6vw, 10rem);
   aspect-ratio: 1;
   background-color: var(--color-ink);
   border: var(--border-card);

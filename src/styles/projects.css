@@ -215,7 +215,7 @@
   padding: 0;
   margin: auto;
   background: transparent;
-  max-width: min(760px, calc(100% - 2rem));
+  max-width: min(47.5rem, calc(100% - 2rem));
   width: 100%;
   overflow: visible;
 }

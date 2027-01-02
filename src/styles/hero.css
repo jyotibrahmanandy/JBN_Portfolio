@@ -23,7 +23,7 @@
   position: fixed;
   top: 14px;
   left: 50%;
-  width: min(1120px, calc(100% - 2rem));
+  width: min(70rem, calc(100% - 2rem));
   transform: translate3d(-50%, 0, 0);
   border-radius: var(--radius-pill);
   border: var(--border-card);
@@ -98,8 +98,8 @@
 }
 
 .theme-toggle {
-  width: 42px;
-  height: 42px;
+  width: 2.625rem;
+  height: 2.625rem;
   padding: 0;
   border-radius: var(--radius-pill);
   border: var(--border-card);
@@ -108,12 +108,13 @@
   box-shadow: var(--shadow-card-sm);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
 .theme-icon {
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .theme-icon--sun {
@@ -181,8 +182,8 @@ html[data-theme='dark'] .theme-icon--sun {
 }
 
 .eye-socket {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   background-color: var(--color-white);
   display: grid;
@@ -193,8 +194,8 @@ html[data-theme='dark'] .theme-icon--sun {
 }
 
 .eye-pupil {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   border-radius: 50%;
   background-color: var(--color-ink);
   transform: translate3d(-3px, 4px, 0);
@@ -235,7 +236,7 @@ html[data-theme='dark'] .theme-icon--sun {
 
 .hero-title {
   margin: 0 auto clamp(0.9rem, 2vh, 1.5rem);
-  font-size: clamp(2.75rem, min(9.5vw, 13.5vh), 8.25rem);
+  font-size: clamp(2.75rem, min(7.6vw, 10.8vh), 8.25rem);
   font-weight: 900;
   line-height: 0.96;
   letter-spacing: -0.03em;
@@ -258,7 +259,7 @@ html[data-theme='dark'] .theme-icon--sun {
 .hero-subtitle {
   margin: 0 auto clamp(1.25rem, 2.8vh, 2.15rem);
   max-width: 52ch;
-  font-size: clamp(1rem, min(1.65vw, 2.2vh), 1.38rem);
+  font-size: clamp(1rem, min(1.32vw, 1.76vh), 1.38rem);
   color: rgba(255, 255, 255, 0.92);
   font-weight: 400;
   line-height: 1.55;
@@ -369,24 +370,24 @@ html[data-theme='dark'] .theme-icon--sun {
 }
 
 .star-pink {
-  width: clamp(46px, 5vw, 84px);
-  height: clamp(46px, 5vw, 84px);
+  width: clamp(38px, 4vw, 68px);
+  height: clamp(38px, 4vw, 68px);
   left: 11%;
   top: 42%;
   color: var(--color-pink);
 }
 
 .star-yellow {
-  width: clamp(64px, 7.5vw, 120px);
-  height: clamp(64px, 7.5vw, 120px);
+  width: clamp(52px, 6vw, 96px);
+  height: clamp(52px, 6vw, 96px);
   right: 7%;
   top: 44%;
   color: var(--color-yellow);
 }
 
 .star-mint {
-  width: clamp(34px, 3.5vw, 56px);
-  height: clamp(34px, 3.5vw, 56px);
+  width: clamp(28px, 2.8vw, 45px);
+  height: clamp(28px, 2.8vw, 45px);
   right: 24%;
   bottom: 0.25rem;
   color: var(--color-mint);
@@ -399,7 +400,7 @@ html[data-theme='dark'] .theme-icon--sun {
   border-top: var(--border-ink);
   border-bottom: var(--border-ink);
   overflow: hidden;
-  padding-block: clamp(0.65rem, 1.25vh, 0.95rem);
+  padding-block: clamp(0.6rem, 1vh, 0.9rem);
 }
 
 .marquee-track {

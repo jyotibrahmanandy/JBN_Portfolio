@@ -10,6 +10,13 @@ html {
   -ms-overflow-style: none;
 }
 
+/* Match 80% desktop zoom proportions at default 100% browser zoom */
+@media (min-width: 769px) {
+  html {
+    font-size: 80%;
+  }
+}
+
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none;
@@ -75,7 +82,7 @@ textarea:focus-visible,
 .container {
   width: 100%;
   max-width: var(--container-max);
-  padding-inline: clamp(1rem, 4.5vw, 5.5rem);
+  padding-inline: clamp(1rem, 3.6vw, 4.5rem);
   margin-inline: auto;
 }
 

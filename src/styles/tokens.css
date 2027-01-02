@@ -47,7 +47,7 @@
   --shadow-lg: 6px 6px 0 var(--color-ink);
 
   /* Layout */
-  --container-max: 1680px;
+  --container-max: 105rem;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;

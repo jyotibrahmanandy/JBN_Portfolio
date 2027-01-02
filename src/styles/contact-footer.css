@@ -298,7 +298,7 @@ html[data-theme='dark'] .site-footer {
 .footer-wordmark {
   margin: 0;
   color: var(--color-yellow);
-  font-size: clamp(2.4rem, 12.2vw, 11.8rem);
+  font-size: clamp(2.4rem, 9.76vw, 11.8rem);
   font-weight: 900;
   line-height: 0.94;
   letter-spacing: -0.035em;

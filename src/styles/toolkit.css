@@ -43,12 +43,12 @@
   justify-content: center;
   gap: 0.75rem;
   text-align: center;
-  min-height: clamp(118px, 12vw, 168px);
+  min-height: clamp(7.375rem, 9.6vw, 10.5rem);
 }
 
 .skill-tile svg {
-  width: clamp(38px, 3.6vw, 54px);
-  height: clamp(38px, 3.6vw, 54px);
+  width: clamp(2.375rem, 2.9vw, 3.375rem);
+  height: clamp(2.375rem, 2.9vw, 3.375rem);
 }
 
 .skill-name {
@@ -63,7 +63,7 @@
   border-radius: 16px;
   box-shadow: var(--shadow-sm);
   padding: 1.35rem 1rem;
-  min-height: clamp(118px, 12vw, 168px);
+  min-height: clamp(7.375rem, 9.6vw, 10.5rem);
   font-weight: 800;
   font-size: clamp(0.95rem, 1.3vw, 1.25rem);
   cursor: pointer;

@@ -135,8 +135,8 @@
 
 /* Streak Ring */
 .streak-ring {
-  width: clamp(78px, 7vw, 110px);
-  height: clamp(78px, 7vw, 110px);
+  width: clamp(4.8rem, 5.6vw, 6.8rem);
+  height: clamp(4.8rem, 5.6vw, 6.8rem);
   border-radius: 50%;
   border: 7px solid var(--color-ink);
   display: grid;
@@ -330,8 +330,8 @@ html[data-theme='dark'] .cal-cell[data-level='0'] {
 }
 
 .ach-dot {
-  width: clamp(38px, 3.4vw, 52px);
-  height: clamp(38px, 3.4vw, 52px);
+  width: clamp(2.3rem, 2.7vw, 3.25rem);
+  height: clamp(2.3rem, 2.7vw, 3.25rem);
   border-radius: 50%;
   display: grid;
   place-items: center;
